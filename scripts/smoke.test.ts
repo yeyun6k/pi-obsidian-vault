@@ -248,6 +248,7 @@ describe.skipIf(!REAL)("smoke: real vault (opt-in, read-only + dryRun only)", ()
   it("reads real Obsidian CLI data, observes activeNote, and never mutates the vault", async () => {
     const sessionBefore = { id: process.env.PI_SESSION_ID, file: process.env.PI_SESSION_FILE };
     const envVault = process.env.OBSIDIAN_SMOKE_VAULT?.trim() || process.env.OBSIDIAN_VAULT_PATH?.trim();
+    const vaultSource = envVault ? "env-override" : "auto-detected";
     const config = await loadConfig({ env: { ...process.env, ...(envVault ? { OBSIDIAN_VAULT_PATH: envVault } : {}) }, configPath: path.join(os.tmpdir(), "pi-obsidian-smoke-missing.json") });
     const vaultRoot = config.vaultRoot;
     expect(vaultRoot, "set OBSIDIAN_SMOKE_VAULT or enable Obsidian Desktop auto-detect").toBeTruthy();
@@ -324,6 +325,6 @@ describe.skipIf(!REAL)("smoke: real vault (opt-in, read-only + dryRun only)", ()
     expect(process.env.PI_SESSION_ID).toBe(sessionBefore.id);
     expect(process.env.PI_SESSION_FILE).toBe(sessionBefore.file);
 
-    process.stdout.write(`SMOKE_REAL_OK vault=auto-detected activeNote=${activePath ?? "(none)"} note=${notePath} query=${JSON.stringify(query)} cli=${health.version ?? "unknown"} sessionUnchanged=${process.env.PI_SESSION_ID === sessionBefore.id}\n`);
+    process.stdout.write(`SMOKE_REAL_OK vault=${vaultSource} activeNote=${activePath ?? "(none)"} note=${notePath} query=${JSON.stringify(query)} cli=${health.version ?? "unknown"} sessionUnchanged=${process.env.PI_SESSION_ID === sessionBefore.id}\n`);
   });
 });
