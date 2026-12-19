@@ -1,0 +1,61 @@
+name: Bug report
+description: Report a reproducible bug in this fork of pi-obsidian-vault
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Do not include** private vault contents, secrets, absolute local paths, vault roots, or CLI paths. Use vault-relative paths such as `Projects/Example.md`.
+        Security-sensitive issues: see SECURITY.md before posting.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the observed behavior and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      description: Minimal steps or tool arguments. Use a temporary vault if possible.
+    validations:
+      required: true
+  - type: input
+    id: pi-version
+    attributes:
+      label: Pi version (`pi --version`)
+    validations:
+      required: true
+  - type: input
+    id: obsidian-cli-version
+    attributes:
+      label: Obsidian CLI version (`obsidian version`)
+  - type: input
+    id: package-version
+    attributes:
+      label: pi-obsidian-vault version / commit
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux / WSL
+        - Other
+  - type: textarea
+    id: checks
+    attributes:
+      label: Verification already tried
+      description: For example `npm run check`, `npm run smoke`, or real-vault opt-in smoke output (redacted).
+  - type: checkboxes
+    id: redaction
+    attributes:
+      label: Redaction confirmation
+      options:
+        - label: I removed private vault content, secrets, absolute paths, vault roots, and CLI paths from this report.
+          required: true

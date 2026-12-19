@@ -1,15 +1,17 @@
-# Release Checklist: pi-obsidian-vault 0.2.3
+# Release Checklist: pi-obsidian-vault 0.3.0-fork.1
 
-This checklist is the public-release gate for `pi-obsidian-vault` `0.2.3`.
+This checklist is the fork release gate for `pi-obsidian-vault` `0.3.0-fork.1`. It is not published to npm under the upstream package name.
 
 ## Package identity
 
 - Package name: `pi-obsidian-vault`
 - Version: `0.2.3`
 - License: `MIT` (`LICENSE`)
-- Repository: <https://github.com/itscool2b/pi-obsidian-vault>
-- Exact Pi install command: `pi install npm:pi-obsidian-vault`
-- Exact npm publish command: `npm publish`
+- Upstream repository: <https://github.com/itscool2b/pi-obsidian-vault>
+- Fork repository: `https://github.com/YOUR_GITHUB_USER/pi-obsidian-vault` (replace placeholder before pushing/publishing)
+- Fork install command: `pi install ./pi-obsidian-vault` (or `pi install git:github.com/YOUR_GITHUB_USER/pi-obsidian-vault` after the remote exists)
+- Upstream npm install command (not this fork): `pi install npm:pi-obsidian-vault`
+- npm publish: **do not run** under the upstream package name; rename/scope first and get maintainer approval
 - Release branch: `main`
 
 ## Public surface inventory
@@ -102,6 +104,8 @@ Run from the repo root before publishing:
 | Plan conflicts | `npm test -- plan-conflicts` |
 | Plan output ordering | `npm test -- plan-output-ordering` |
 | Plan no mutation | `npm test -- plan-no-mutation` |
+| Smoke (temp vault) | `npm run smoke` |
+| Package check | `npm run pack:check` |
 | Package dry run | `npm pack --dry-run` |
 | Package dry run JSON | `npm pack --dry-run --json` |
 
@@ -124,12 +128,15 @@ Smoke coverage preserves these guarantees:
 
 ```bash
 npm run check
+npm run smoke
+npm run pack:check
 npm pack --dry-run
-npm publish
 ```
 
-Then verify installation with:
+Do not publish this fork to npm under `pi-obsidian-vault` (upstream package name collision). Verify local/git installation with:
 
 ```bash
-pi install npm:pi-obsidian-vault
+pi install ./pi-obsidian-vault
+# or after the fork remote exists:
+pi install git:github.com/YOUR_GITHUB_USER/pi-obsidian-vault
 ```

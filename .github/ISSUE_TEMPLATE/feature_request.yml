@@ -1,0 +1,34 @@
+name: Feature request
+description: Suggest a small, security-model-compatible improvement
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This fork focuses on compatibility fixes and small, security-model-compatible improvements. Please read SECURITY.md first: no shell/network expansion, no overwrite, no broad scans, separated mutation/destruction approval, and redacted output are non-negotiable.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / use case
+      description: What user workflow is blocked or awkward today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Keep the public tool surface and safety boundaries explicit.
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety impact
+      description: Explain why this does not weaken SECURITY.md (path safety, approval, redaction, no broad scan, no shell/network).
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

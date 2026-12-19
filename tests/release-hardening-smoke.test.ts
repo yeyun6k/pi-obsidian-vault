@@ -22,11 +22,11 @@ describe("release hardening temporary-vault smoke", () => {
     };
 
     expect(packageJson.name).toBe("pi-obsidian-vault");
-    expect(packageJson.version).toBe("0.2.3");
+    expect(packageJson.version).toMatch(/^\d+\.\d+\.\d+-fork\.\d+$/);
     expect(Object.hasOwn(packageJson, "private")).toBe(false);
     expect(packageJson.description).toMatch(/Agent-safe Obsidian vault access for Pi/i);
     expect(packageJson.license).toBe("MIT");
-    expect(packageJson.repository?.url).toMatch(/github\.com\/itscool2b\/pi-obsidian-vault/i);
+    expect(packageJson.repository?.url).toMatch(/github\.com\/(?:itscool2b|YOUR_GITHUB_USER)\/pi-obsidian-vault/i);
     for (const keyword of ["pi-package", "pi-extension", "obsidian", "vault", "markdown", "retrieval", "validation", "planning", "safe-writing", "safe-editing", "safe-note-management", "agent-safe"]) {
       expect(packageJson.keywords).toContain(keyword);
     }

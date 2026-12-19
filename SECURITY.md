@@ -2,11 +2,13 @@
 
 `pi-obsidian-vault` is designed for agent-safe Obsidian vault access from Pi. Its security model is based on narrow public tools, auto-detected or remembered vault roots, safe vault-relative targets, human approval before mutations, bounded read-only retrieval, and redacted outputs.
 
+This document is from the maintained community fork of [itscool2b/pi-obsidian-vault](https://github.com/itscool2b/pi-obsidian-vault). The fork preserves the security model below without relaxation; see `README.md` and `docs/FORK_CHANGES.md` for the small fork-specific differences.
+
 ## Supported version
 
 | Package | Version |
 | --- | --- |
-| `pi-obsidian-vault` | `0.2.3` |
+| `pi-obsidian-vault` | `0.3.0-fork.1` |
 
 ## Security model
 
@@ -95,7 +97,7 @@ Committed smoke tests must use temporary or disposable vaults only. Real-vault c
 
 ## Reporting security issues
 
-Please report security-sensitive issues privately if you can reach the maintainer directly. If no private channel is available, open a GitHub issue at <https://github.com/itscool2b/pi-obsidian-vault/issues> with a minimal description and **do not include** private vault contents, secrets, absolute local paths, or other sensitive local details.
+Please report security-sensitive issues privately if you can reach the maintainer directly. If no private channel is available, open a GitHub issue in this fork's repository (replace `YOUR_GITHUB_USER` before pushing; upstream is <https://github.com/itscool2b/pi-obsidian-vault/issues>) with a minimal description and **do not include** private vault contents, secrets, absolute local paths, or other sensitive local details.
 
 Useful reports include:
 

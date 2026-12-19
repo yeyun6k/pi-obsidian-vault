@@ -2,6 +2,31 @@
 
 All notable changes to `pi-obsidian-vault` will be documented in this file.
 
+## [0.3.0-fork.1] - 2026-12-19
+
+First maintained community fork baseline (not published to npm under the upstream package name).
+
+### Added
+
+- `obsidian_retrieve` now reports the currently open Obsidian note as `activeNote` (read through the read-only Obsidian CLI `file` command with no path argument) and seeds it as a low-weight recency candidate; unsafe active paths are ignored.
+- Temporary-vault smoke suite covering all eight public tools, `activeNote` context, redaction rails, and Pi session invariants (`npm run smoke`).
+- Opt-in real-vault smoke (`OBSIDIAN_SMOKE_REAL=1`) that performs reads and `dryRun` previews only.
+- `npm run pack:check` package-content verification, GitHub Actions CI (Ubuntu + Windows, Node 22/24), issue/PR/security templates, `CONTRIBUTING.md`, `MAINTAINING.md`, `docs/UPSTREAM.md`, and `docs/FORK_CHANGES.md`.
+
+### Changed
+
+- Migrated Pi SDK imports, peer dependencies, and dev dependencies to the `@earendil-works/*` namespace (adopts upstream PR #1 by Eugen Schmalz; commit authorship preserved).
+- Made the test suite portable on unprivileged Windows: symlink security tests skip only when the OS denies symlink creation, and the source-scan test normalizes path separators. Symlink coverage still runs on Linux CI.
+- Fork versioning uses a `-fork.N` suffix; upstream history and license/attribution are preserved. No npm publish under `pi-obsidian-vault`.
+
+### Fixed
+
+- `normalizeVaultRelativePath` now rejects URI-scheme segments (`file:...`) and Windows drive-relative paths (`C:...`), preventing Obsidian CLI `recents`/`files` entries for files outside the vault from leaking absolute local paths into tool output.
+
+### Safety posture
+
+- No change to the SECURITY.md safety model: no shell, no overwrite, separated human approval for mutations/destruction, redacted outputs, no broad scans, and the read-only Obsidian CLI command allowlist remain intact.
+
 ## [0.2.3] - 2026-05-07
 
 Patch release for deterministic Obsidian CLI setup guidance.

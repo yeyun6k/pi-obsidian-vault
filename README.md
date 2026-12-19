@@ -1,19 +1,29 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/itscool2b/pi-obsidian-vault/main/assets/pi-obsidian-vault-cover.png" alt="Pi Obsidian Vault thumbnail: Pi mascot reaching into an Obsidian vault" width="100%" />
+  <img src="assets/pi-obsidian-vault-cover.png" alt="Pi Obsidian Vault thumbnail: Pi mascot reaching into an Obsidian vault" width="100%" />
 </p>
 
 # Pi Obsidian Vault
 
-[![npm version](https://img.shields.io/npm/v/pi-obsidian-vault.svg)](https://www.npmjs.com/package/pi-obsidian-vault)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Pi package](https://img.shields.io/badge/Pi-package-purple.svg)](https://github.com/itscool2b/pi-obsidian-vault)
+
+> **Community fork.** This repository is an independent fork of [itscool2b/pi-obsidian-vault](https://github.com/itscool2b/pi-obsidian-vault), preserving the original git history, author attribution, and MIT license. Fork home: `YOUR_GITHUB_USER/pi-obsidian-vault` (placeholder until the fork remote is created). It is **not published to npm** under the upstream package name; see [Fork differences](#fork-differences).
 
 **Dead-simple, agent-safe Obsidian vault access for Pi.**
 
 **Prerequisite:** In Obsidian Desktop, go to Settings → General → Advanced → CLI (Command line interface), enable it, then click **Register for PATH**.
 
+Upstream npm package (original author's release — **not** this fork):
+
 ```bash
 pi install npm:pi-obsidian-vault
+```
+
+This fork is not published to npm. Install it from a local checkout (or a git source after the fork remote exists):
+
+```bash
+pi install ./pi-obsidian-vault
+# or: pi install git:github.com/YOUR_GITHUB_USER/pi-obsidian-vault
 ```
 
 `pi-obsidian-vault` gives Pi agents safe, bounded access to one local Obsidian vault: retrieve context first, then make explicit note changes only when requested.
@@ -60,7 +70,7 @@ The package registers eight Pi tools plus one slash command:
 | Tool or command | Use it for | Supports |
 | --- | --- | --- |
 | `obsidian_config` | Remembering or checking the vault path | `set_vault`, `forget_vault`, `status` |
-| `obsidian_retrieve` | Read-only note discovery and bounded context | `auto`, `search`, `context`, `graph`, `project`, `note`, `relationships` |
+| `obsidian_retrieve` | Read-only note discovery, bounded context, and `activeNote` context | `auto`, `search`, `context`, `graph`, `project`, `note`, `relationships` |
 | `obsidian_validate` | Advisory Markdown checks | `existing_note`, `proposed_content` |
 | `obsidian_plan` | Previewing non-destructive operation sequences | preview-only, max 25 operations, never executes |
 | `obsidian_write` | Creating notes, appending Markdown, creating folders | `create`, `append`, `create_folder` |
@@ -123,7 +133,7 @@ For agents and power users, the intended flow is:
 4. Validate or plan when useful.
 5. Call the smallest write/edit/manage/destroy tool that matches the user's explicit request.
 
-Retrieval is candidate-first, bounded, and read-only. It does not return full note bodies by default.
+Retrieval is candidate-first, bounded, and read-only. It does not return full note bodies by default. When Obsidian reports a currently open note, `obsidian_retrieve` responses include `activeNote: { path, title? }` and seed it as a low-weight recency candidate; unsafe active paths are ignored.
 
 Use `mode: "note"` only with one explicit safe vault-relative Markdown path. Use `mode: "relationships"` only around one explicit Markdown note; there is no vault-wide backlink scan or broad vault/backlink scan.
 
@@ -267,6 +277,24 @@ These require explicit destructive approval.
 { "operation": "empty_trash" }
 ```
 
+## Fork differences
+
+This fork keeps the upstream security model and tool surface unchanged. Relative to upstream `0.2.3`:
+
+- **Pi SDK namespace:** imports and peer/dev dependencies use `@earendil-works/*` (adopting the change proposed upstream in PR #1 by Eugen Schmalz; original commit authorship preserved). Legacy `@mariozechner/*` loading is no longer relied on.
+- **Active note context:** `obsidian_retrieve` reads the currently open note through the existing read-only Obsidian CLI `file` command (no path argument), returns it as `activeNote`, and seeds it as a low-weight recency candidate. Unsafe active paths are ignored.
+- **Stricter path safety:** `normalizeVaultRelativePath` rejects URI-scheme segments (`file:...`) and Windows drive-relative paths (`C:...`). This prevents Obsidian CLI `recents`/`files` entries for files outside the vault from leaking absolute local paths.
+- **Windows test portability:** symlink security tests skip only when the OS denies symlink creation (EPERM); the source-scan test normalizes path separators. Full symlink coverage still runs on Linux CI.
+- **Maintenance and verification:** temporary-vault smoke suite, opt-in real-vault smoke, GitHub Actions CI, issue/PR/security templates, `CONTRIBUTING.md`, `MAINTAINING.md`, `docs/UPSTREAM.md`, and `docs/FORK_CHANGES.md`.
+- **Packaging:** version uses a `-fork.N` suffix and the package is not published to npm under the upstream name.
+
+Reproducible diff against the upstream baseline (`23ddf80`):
+
+```bash
+git log --oneline 23ddf80..HEAD
+git diff --stat 23ddf80..HEAD
+```
+
 ## Safety model
 
 Read-only tools (`obsidian_retrieve`, `obsidian_validate`, `obsidian_plan`) do not mutate the vault.
@@ -313,6 +341,22 @@ If the vault is wrong:
 ```
 
 or ask the agent naturally.
+
+## Verification
+
+```bash
+npm run check        # typecheck + full Vitest suite
+npm run smoke        # temporary-vault smoke (all 8 tools + activeNote + session invariants)
+npm run pack:check   # npm pack --dry-run contents verification
+```
+
+Opt-in real-vault smoke is read-only + `dryRun` only and never mutates the vault:
+
+```bash
+OBSIDIAN_SMOKE_REAL=1 OBSIDIAN_SMOKE_VAULT="/path/to/vault" npm run smoke
+```
+
+Committed smoke tests must use temporary or disposable vaults only. Real-vault checks are opt-in/manual only and do not run committed tests against a real vault by default.
 
 ## Security and issues
 

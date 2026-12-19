@@ -16,6 +16,7 @@ Use `obsidian_retrieve` for Obsidian vault retrieval, including `mode: "relation
    - Provide a focused query, alias, tag, property, project phrase, or folder scope.
 2. Read `agentGuidance` before raw scores:
    - `resultState` tells you whether to answer, request context, clarify, or refine.
+   - `activeNote` (when present) is the note currently open in Obsidian; use it as context for "this note" style requests without inferring paths.
    - `bestMatch` identifies the recommended note.
    - `confidence` explains strength, ambiguity, and degraded signals.
    - `contextRecommendation.selected` gives the exact selected refs to use when context is recommended.

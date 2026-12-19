@@ -62,14 +62,16 @@ describe("release documentation and skill guidance", () => {
     const expectedInstall = `pi install npm:${packageJson.name}`;
 
     expect(packageJson.name).toBe("pi-obsidian-vault");
-    expect(packageJson.version).toBe("0.2.3");
+    expect(packageJson.version).toMatch(/^\d+\.\d+\.\d+-fork\.\d+$/);
     for (const doc of [changelog, release]) {
       expect(doc).toContain(packageJson.name);
       expect(doc).toContain(packageJson.version);
     }
     expect(readme).toContain(packageJson.name);
     expect(readme).toContain(expectedInstall);
-    expect(release).toContain(expectedInstall);
+    expect(readme).toContain("not published to npm");
+    expect(release).toContain("pi install ./pi-obsidian-vault");
+    expect(release).toContain("do not run");
     expect(changelog).toContain("Initial public release");
     expect(readme).not.toContain("Current package version");
     expect(readme).not.toContain(packageJson.version);

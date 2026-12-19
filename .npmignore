@@ -22,10 +22,17 @@ pnpm-debug.log*
 .env.*
 !.env.example
 
-# Internal planning and tests
+# Internal planning, tests, CI, and maintainer docs
 .specify/
 specs/
 tests/
+scripts/
+.github/
+docs/
+MAINTAINING.md
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
+vitest.smoke.config.ts
 
 # Local vault/config/workspace data
 .pi/
