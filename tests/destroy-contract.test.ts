@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { obsidianDestroy } from "../src/destroy-engine.js";
 import type { ObsidianDestroyOutput } from "../src/destroy-types.js";
+import { symlinkSupported } from "./symlink-support.js";
 import { executeTool, fakePi, folderExists, pathExists, readNote, registerVaultExtensionForTest, seedFile, seedFolder, seedNote, withTempVault } from "./write-test-utils.js";
 import { registerObsidianVault } from "../src/index.js";
 
@@ -64,7 +65,7 @@ describe("obsidian_destroy", () => {
     });
   });
 
-  it("refuses unsafe destructive targets including root, .obsidian, wildcards, and symlinks", async () => {
+  it.skipIf(!symlinkSupported)("refuses unsafe destructive targets including root, .obsidian, wildcards, and symlinks", async () => {
     await withTempVault(async (vaultRoot) => {
       await seedNote(vaultRoot, "Notes/A.md", "# A\n");
       await seedFolder(vaultRoot, "Links");

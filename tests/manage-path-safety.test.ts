@@ -3,6 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { obsidianManage } from "../src/manage-engine.js";
+import { symlinkSupported } from "./symlink-support.js";
 import { pathExists, seedFolder, seedNote, stringifyDetails, withTempVault } from "./write-test-utils.js";
 
 const unsafeSourcePaths = [
@@ -84,7 +85,7 @@ describe("obsidian_manage path safety", () => {
     });
   });
 
-  it("rejects symlink containment escapes for source and destination parent", async () => {
+  it.skipIf(!symlinkSupported)("rejects symlink containment escapes for source and destination parent", async () => {
     await withTempVault(async (vaultRoot) => {
       const outside = await mkdtemp(path.join(os.tmpdir(), "pi-obsidian-outside-"));
       try {

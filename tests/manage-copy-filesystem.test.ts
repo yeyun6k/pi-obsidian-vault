@@ -2,6 +2,7 @@ import { mkdir, symlink } from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { obsidianManage } from "../src/manage-engine.js";
+import { symlinkSupported } from "./symlink-support.js";
 import { expectCopiedNote, expectNoLocalPathLeak, expectNoteUnchanged, pathExists, readNote, seedFile, seedFolder, seedNote, vaultSnapshot, withTempVault } from "./write-test-utils.js";
 
 describe("obsidian_manage copy_note filesystem behavior", () => {
@@ -59,7 +60,7 @@ describe("obsidian_manage copy_note filesystem behavior", () => {
     });
   });
 
-  it("returns validation_error when source is a folder or non-regular file", async () => {
+  it.skipIf(!symlinkSupported)("returns validation_error when source is a folder or non-regular file", async () => {
     await withTempVault(async (vaultRoot) => {
       await mkdir(path.join(vaultRoot, "Projects", "Folder.md"), { recursive: true });
       await seedNote(vaultRoot, "Projects/Target.md", "target");

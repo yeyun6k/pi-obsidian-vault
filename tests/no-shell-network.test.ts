@@ -18,7 +18,7 @@ describe("process safety", () => {
     const files = await sourceFiles(path.join(process.cwd(), "src"));
     const intentionalWriteFiles = new Set(["src/vault-writer.ts", "src/write-engine.ts", "src/write-guidance.ts", "src/write-types.ts", "src/vault-editor.ts", "src/edit-engine.ts", "src/edit-guidance.ts", "src/edit-types.ts", "src/markdown-section-editor.ts", "src/frontmatter-editor.ts", "src/exact-text-editor.ts", "src/vault-manager.ts", "src/manage-engine.ts", "src/manage-guidance.ts", "src/manage-types.ts", "src/vault-destroyer.ts", "src/destroy-engine.ts", "src/destroy-guidance.ts", "src/destroy-types.ts", "src/target-lock.ts"]);
     const intentionalDesktopOpenFiles = new Set(["src/obsidian-app.ts"]);
-    const relativeFiles = files.map((file) => path.relative(process.cwd(), file));
+    const relativeFiles = files.map((file) => path.relative(process.cwd(), file).split(path.sep).join("/"));
     expect(relativeFiles).toContain("src/agent-guidance.ts");
     expect(relativeFiles).toContain("src/note-inspection.ts");
     expect(relativeFiles).toContain("src/note-parser.ts");
@@ -28,7 +28,7 @@ describe("process safety", () => {
     expect(relativeFiles).toContain("src/plan-engine.ts");
     for (const file of files) {
       const text = await readFile(file, "utf8");
-      const relative = path.relative(process.cwd(), file);
+      const relative = path.relative(process.cwd(), file).split(path.sep).join("/");
       if (/child_process|\bspawn\(|execFile\(|fork\(/.test(text)) {
         expect(relative).toBe("src/obsidian-cli.ts");
       }

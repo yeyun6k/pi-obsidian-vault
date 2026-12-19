@@ -3,6 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { obsidianWrite } from "../src/write-engine.js";
+import { symlinkSupported } from "./symlink-support.js";
 import { stringifyDetails, withTempVault } from "./write-test-utils.js";
 
 const unsafePaths = [
@@ -69,7 +70,7 @@ describe("obsidian_write path safety", () => {
     });
   });
 
-  it("rejects symlink containment escapes", async () => {
+  it.skipIf(!symlinkSupported)("rejects symlink containment escapes", async () => {
     await withTempVault(async (vaultRoot) => {
       const outside = await mkdtemp(path.join(os.tmpdir(), "pi-obsidian-outside-"));
       try {

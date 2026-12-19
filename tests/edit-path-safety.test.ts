@@ -3,6 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { obsidianEdit } from "../src/edit-engine.js";
+import { symlinkSupported } from "./symlink-support.js";
 import { expectNoLocalPathLeak, seedNote, withTempVault } from "./write-test-utils.js";
 
 const unsafePaths = [
@@ -39,7 +40,7 @@ describe("obsidian_edit path safety", () => {
     });
   });
 
-  it("rejects symlink containment escapes", async () => {
+  it.skipIf(!symlinkSupported)("rejects symlink containment escapes", async () => {
     await withTempVault(async (vaultRoot) => {
       const outside = await mkdtemp(path.join(os.tmpdir(), "pi-obsidian-outside-"));
       try {

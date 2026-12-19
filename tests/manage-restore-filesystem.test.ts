@@ -2,6 +2,7 @@ import { mkdir, symlink } from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { obsidianManage } from "../src/manage-engine.js";
+import { symlinkSupported } from "./symlink-support.js";
 import { expectNoLocalPathLeak, expectNoteUnchanged, expectPathMissing, expectRestoredNote, pathExists, readNote, seedFile, seedFolder, seedNote, stringifyDetails, vaultSnapshot, withTempVault } from "./write-test-utils.js";
 
 describe("obsidian_manage restore_note filesystem behavior", () => {
@@ -91,7 +92,7 @@ describe("obsidian_manage restore_note filesystem behavior", () => {
     });
   });
 
-  it("returns safety_refusal when trash source is not a regular file", async () => {
+  it.skipIf(!symlinkSupported)("returns safety_refusal when trash source is not a regular file", async () => {
     await withTempVault(async (vaultRoot) => {
       await seedNote(vaultRoot, "_Trash/Target.md", "target");
       await seedFolder(vaultRoot, "Projects");
