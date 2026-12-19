@@ -509,8 +509,14 @@ export interface RetrieveError {
   recoverable: boolean;
 }
 
+export interface ActiveNoteRef {
+  path: string;
+  title?: string | undefined;
+}
+
 export interface ObsidianRetrieveOutput {
   tool?: "obsidian_retrieve" | undefined;
+  activeNote?: ActiveNoteRef | undefined;
   status?: "success" | "not_found" | "validation_error" | "safety_refusal" | "setup_required" | undefined;
   mode: ResolvedRetrievalMode;
   query?: string | undefined;

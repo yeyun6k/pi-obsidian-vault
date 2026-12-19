@@ -8,7 +8,7 @@ import { retrieveRelationships } from "./relationship-engine.js";
 import { rankCandidates } from "./ranker.js";
 import { selectSectionsForCandidates } from "./section-selector.js";
 import { normalizeText, qualityRank } from "./query-profile.js";
-import type { CandidateSeed, DegradedSignal, ObsidianCliBackend, ObsidianRetrieveOutput, RankedCandidate, RelationshipSummary, RetrievalRequest, BudgetProfile, RelatedNoteRef, SeedEvidence } from "./retrieval-types.js";
+import type { ActiveNoteRef, CandidateSeed, DegradedSignal, ObsidianCliBackend, ObsidianRetrieveOutput, RankedCandidate, RelationshipSummary, RetrievalRequest, BudgetProfile, RelatedNoteRef, SeedEvidence } from "./retrieval-types.js";
 
 export interface RetrievalEngineOptions {
   defaultBudget?: BudgetProfile | undefined;
@@ -56,10 +56,13 @@ export async function obsidianRetrieve(backend: ObsidianCliBackend, request: Ret
       relationshipsByPath.set(candidate.path, await buildRelationshipSummary(backend, candidate, budget, degradedSignals));
     }
     applyDegradedWarnings(warnings, degradedSignals);
-    return packContextResponse({ query: request.query, candidates: ranked, sectionsByPath, relationshipsByPath, budget, profile, warnings, degradedSignals: [...degradedSignals] });
+    const contextResult = packContextResponse({ query: request.query, candidates: ranked, sectionsByPath, relationshipsByPath, budget, profile, warnings, degradedSignals: [...degradedSignals] });
+    return withActiveNote(contextResult, await detectActiveNote(backend));
   }
 
+  const activeNote = await detectActiveNote(backend);
   const seeds = await collectCandidateSeeds(backend, request, { seedLimit: budget.seedLimit, degradedSignals });
+  if (activeNote) addActiveNoteSeed(seeds, activeNote);
   const enriched = await enrichCandidateMetadata(backend, seeds, { metadataItems: budget.metadataItems, hydrateRelationships: mode === "graph" || mode === "project", degradedSignals });
   const ranked = rankCandidates(enriched, request.query, { maxCandidates, previewChars: budget.previewChars, mode });
   if (ranked.length === 0) warnings.push("No candidates found from Obsidian CLI signals; try a title, alias, tag, property, or folder scope.");
@@ -71,11 +74,48 @@ export async function obsidianRetrieve(backend: ObsidianCliBackend, request: Ret
     if (!center && ranked.length > 0) warnings.push(`No reliable ${mode} target found from meaningful evidence; relationship summary was not centered on a weak candidate.`);
     const graph = center ? await buildRelationshipSummary(backend, center, budget, degradedSignals) : { depth: budget.graphDepth, omittedCount: 0 };
     applyDegradedWarnings(warnings, degradedSignals);
-    return packGraphResponse({ mode, query: request.query, candidates: ranked, graph, budget, profile, warnings, degradedSignals: [...degradedSignals] });
+    const graphResult = packGraphResponse({ mode, query: request.query, candidates: ranked, graph, budget, profile, warnings, degradedSignals: [...degradedSignals] });
+    return withActiveNote(graphResult, activeNote);
   }
 
   applyDegradedWarnings(warnings, degradedSignals);
-  return packCandidateResponse({ mode: "search", query: request.query, candidates: ranked, budget, profile, warnings, degradedSignals: [...degradedSignals] });
+  const candidateResult = packCandidateResponse({ mode: "search", query: request.query, candidates: ranked, budget, profile, warnings, degradedSignals: [...degradedSignals] });
+  return withActiveNote(candidateResult, activeNote);
+}
+
+async function detectActiveNote(backend: ObsidianCliBackend): Promise<ActiveNoteRef | undefined> {
+  try {
+    const info = await backend.file({});
+    const rawPath = typeof info.path === "string" ? info.path : "";
+    if (!rawPath) return undefined;
+    const safePath = normalizeVaultRelativePath(rawPath, { allowEmpty: false, requireMarkdown: true });
+    const ref: ActiveNoteRef = { path: safePath };
+    if (info.name) ref.title = info.name;
+    return ref;
+  } catch {
+    return undefined;
+  }
+}
+
+function addActiveNoteSeed(seeds: CandidateSeed[], active: ActiveNoteRef): void {
+  const evidence: SeedEvidence = { signal: "recency", field: "active_note", matched: active.title ?? active.path, weightHint: 24, command: "file" };
+  const existing = seeds.find((seed) => seed.path === active.path);
+  if (existing) {
+    if (!existing.evidence.some((item) => item.field === "active_note")) existing.evidence.push(evidence);
+    if (!existing.title && active.title) existing.title = active.title;
+    if (!existing.sourceCommands.includes("active_note")) existing.sourceCommands.push("active_note");
+    return;
+  }
+  const seed: CandidateSeed = { path: active.path, evidence: [evidence], searchLines: [], sourceCommands: ["active_note"] };
+  if (active.title) seed.title = active.title;
+  seeds.push(seed);
+}
+
+function withActiveNote(result: ObsidianRetrieveOutput, activeNote: ActiveNoteRef | undefined): ObsidianRetrieveOutput {
+  if (!activeNote) return result;
+  const extraChars = JSON.stringify(activeNote).length;
+  if (result.budget.usedChars + extraChars > result.budget.maxChars) return result;
+  return { ...result, activeNote, budget: { ...result.budget, usedChars: result.budget.usedChars + extraChars } };
 }
 
 function resolveMode(request: RetrievalRequest): "search" | "context" | "graph" | "project" | "note" | "relationships" {
