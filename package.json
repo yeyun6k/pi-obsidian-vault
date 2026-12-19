@@ -65,7 +65,7 @@
   },
   "devDependencies": {
     "@earendil-works/pi-ai": "^0.79.5",
-    "@earendil-works/pi-coding-agent": "^0.79.5",
+    "@earendil-works/pi-coding-agent": "^1.10.0",
     "@types/node": "^24.0.0",
     "typebox": "^1.1.24",
     "typescript": "^5.9.3",
