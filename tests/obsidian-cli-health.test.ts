@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { loadConfig, writeStatusFromConfig } from "../src/config.js";
+import { realpath } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { OBSIDIAN_CLI_SETUP_INSTRUCTIONS, ObsidianCliAdapter, type CommandRunner } from "../src/obsidian-cli.js";
@@ -145,7 +146,7 @@ describe("Obsidian CLI health and degraded signals", () => {
     await withTempVault(async (vaultRoot) => {
       const localConfig = await loadConfig({ env: { OBSIDIAN_VAULT_PATH: vaultRoot } });
       const localWriteStatus = await writeStatusFromConfig(localConfig);
-      expect(localWriteStatus).toMatchObject({ configured: true, writable: true, vaultRoot });
+      expect(localWriteStatus).toMatchObject({ configured: true, writable: true, vaultRoot: await realpath(vaultRoot) });
     });
 
     const backend = seededFakeCli();

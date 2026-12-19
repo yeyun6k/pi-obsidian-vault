@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -50,9 +50,10 @@ describe("simple vault config", () => {
       }), "utf8");
 
       const config = await loadConfig({ configPath: path.join(home, "missing.json"), homeDir: home, platform: "linux", autoDetectVault: true });
+      const vaultBReal = await realpath(vaultB);
       expect(config.vaultPathSource).toBe("auto");
-      expect(config.vaultRoot).toBe(vaultB);
-      expect(config.rawVaultPath).toBe(vaultB);
+      expect(config.vaultRoot).toBe(vaultBReal);
+      expect(config.rawVaultPath).toBe(vaultBReal);
       expect(config.errors).toEqual([]);
       expect(config.warnings.join("\n")).toMatch(/Multiple Obsidian vaults/);
     } finally {
@@ -71,7 +72,7 @@ describe("simple vault config", () => {
 
         const config = await loadConfig({ configPath, autoDetectVault: false });
         expect(config.vaultPathSource).toBe("remembered");
-        expect(config.vaultRoot).toBe(vaultRoot);
+        expect(config.vaultRoot).toBe(await realpath(vaultRoot));
 
         const status = await rememberedVaultStatus({ configPath, autoDetectVault: false });
         expect(status).toMatchObject({ status: "success", vaultState: "remembered", remembered: true, configured: true });
