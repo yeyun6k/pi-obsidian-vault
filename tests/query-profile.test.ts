@@ -26,6 +26,27 @@ describe("query profile", () => {
     expect(aliasProfile.isLowSignal).toBe(false);
   });
 
+  it("preserves Unicode letters and numbers so CJK queries remain meaningful", () => {
+    const profile = createQueryProfile("报表蒸馏");
+
+    expect(profile.normalized).toBe("报表蒸馏");
+    expect(profile.meaningfulTerms).toContain("报表蒸馏");
+    expect(profile.isLowSignal).toBe(false);
+
+    const titleMatch = textMatchProfile("报表蒸馏-方法论", profile, { structured: true });
+    expect(titleMatch.quality).toBe("strong");
+    expect(titleMatch.matchedTerms).toContain("报表蒸馏");
+
+    const twoCharProfile = createQueryProfile("简历");
+    expect(twoCharProfile.meaningfulTerms).toEqual(["简历"]);
+    const shortCjkMatch = textMatchProfile("简历检查-20261029", twoCharProfile, { structured: true });
+    expect(shortCjkMatch.quality).toBe("strong");
+  });
+
+  it("keeps ASCII normalization behavior unchanged", () => {
+    expect(createQueryProfile("Per-Step Integrated Gradients!").normalized).toBe("per step integrated gradients");
+  });
+
   it("keeps generic terms weak unless backed by structured evidence", () => {
     const profile = createQueryProfile("general project details");
     const bodyMatch = textMatchProfile("general project details", profile, { structured: false });

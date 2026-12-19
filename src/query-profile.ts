@@ -67,7 +67,8 @@ export function createQueryProfile(query: string | undefined): QueryProfile {
 }
 
 export function normalizeText(value: string): string {
-  return value.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9#]+/g, " ").trim().replace(/\s+/g, " ");
+  // Keep non-ASCII letters and numbers so CJK and other Unicode queries are not erased.
+  return value.toLowerCase().replace(/['’]/g, "").replace(/[^\p{L}\p{N}#]+/gu, " ").trim().replace(/\s+/g, " ");
 }
 
 export function tokenize(value: string): string[] {
@@ -177,11 +178,15 @@ export function qualityRank(quality: EvidenceQuality | undefined): number {
 }
 
 export function compact(value: string): string {
-  return value.replace(/[^a-z0-9#]/g, "");
+  return value.replace(/[^\p{L}\p{N}#]/gu, "");
 }
 
 function termMatchesValue(term: string, normalizedValue: string, valueTermSet: Set<string>): boolean {
-  return termVariants(term).some((variant) => valueTermSet.has(variant) || (variant.length >= 3 && normalizedValue.includes(variant)));
+  return termVariants(term).some((variant) => valueTermSet.has(variant) || ((variant.length >= 3 || containsCjk(variant)) && normalizedValue.includes(variant)));
+}
+
+function containsCjk(value: string): boolean {
+  return /[\u3400-\u9fff\uf900-\ufaff]/u.test(value);
 }
 
 function termVariants(term: string): string[] {

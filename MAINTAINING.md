@@ -123,7 +123,7 @@ Windows 上 `npm run check` 的 6 个 symlink 测试因本机无 Developer Mode/
 
 - GitHub 远端 `yeyun6k/pi-obsidian-vault` 尚不存在（2026-12-19 检查返回 404）：需用户创建仓库后推送并跑 git 源安装验证（干净隔离 agent dir 下 `pi install git:github.com/yeyun6k/pi-obsidian-vault`）。
 - 上游 PR #1 仍未合并；若上游合并，同步时避免重复。
-- 中文查询检索质量：真实 Obsidian CLI 1.15.1 搜索输出缺少结构化信号，`obsidian_retrieve` 对中文 query 可能出现 score 0 / weakOnly；属于既有排序/解析限制，若要修需单独设计测试（未在本次范围）。
+- 中文/Unicode 查询：已修复 `query-profile.ts`（Unicode `\p{L}\p{N}` 归一化 + CJK 子串匹配），并补充 `tests/query-profile.test.ts` 与 `tests/cjk-query.test.ts` 回归。真实 `Cv` 库验证 `报表蒸馏`/`简历`/`销售日报` 均能正确排序。若调整分词/停用词需保留 CST 回归（尤其 2 字中文词）。
 - `obsidian_aliases` / `tags` 等无 `path` 参数会走 CLI 的“活动文件/整库”默认行为，需对照 `obsidian help` 实测；本次审计确认 `file` 无 path = active file。
 - Windows 非特权环境下 symlink 测试 skip；CI Ubuntu 全跑。若要在本机全跑，需要用户开启 Developer Mode 或提权运行测试（不要静默自动提权）。
 - `npm run smoke` 默认使用 `scripts/smoke.test.ts` 的临时 vault + 注入 runner；真实 CLI 路径只在 `OBSIDIAN_SMOKE_REAL=1` 下验证。

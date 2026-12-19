@@ -21,6 +21,7 @@ First maintained community fork baseline (not published to npm under the upstrea
 
 ### Fixed
 
+- Unicode-aware query normalization now preserves CJK/Unicode letters and numbers, and CJK terms use substring matching (including 2-character terms). Pure-Chinese queries such as `报表蒸馏` now rank relevant notes and produce valid guidance instead of collapsing to `no_match` with zero-score candidates.
 - `normalizeVaultRelativePath` now rejects URI-scheme segments (`file:...`) and Windows drive-relative paths (`C:...`), preventing Obsidian CLI `recents`/`files` entries for files outside the vault from leaking absolute local paths into tool output.
 
 ### Safety posture

@@ -282,6 +282,7 @@ These require explicit destructive approval.
 This fork keeps the upstream security model and tool surface unchanged. Relative to upstream `0.2.3`:
 
 - **Pi SDK namespace:** imports and peer/dev dependencies use `@earendil-works/*` (adopting the change proposed upstream in PR #1 by Eugen Schmalz; original commit authorship preserved). Legacy `@mariozechner/*` loading is no longer relied on.
+- **CJK/Unicode query support:** query normalization preserves Unicode letters and numbers and supports CJK substring matching, so pure-Chinese queries rank relevant notes instead of collapsing to `no_match`.
 - **Active note context:** `obsidian_retrieve` reads the currently open note through the existing read-only Obsidian CLI `file` command (no path argument), returns it as `activeNote`, and seeds it as a low-weight recency candidate. Unsafe active paths are ignored.
 - **Stricter path safety:** `normalizeVaultRelativePath` rejects URI-scheme segments (`file:...`) and Windows drive-relative paths (`C:...`). This prevents Obsidian CLI `recents`/`files` entries for files outside the vault from leaking absolute local paths.
 - **Windows test portability:** symlink security tests skip only when the OS denies symlink creation (EPERM); the source-scan test normalizes path separators. Full symlink coverage still runs on Linux CI.
