@@ -8,8 +8,8 @@ This checklist is the fork release gate for `pi-obsidian-vault` `0.3.0-fork.1`. 
 - Version: `0.2.3`
 - License: `MIT` (`LICENSE`)
 - Upstream repository: <https://github.com/itscool2b/pi-obsidian-vault>
-- Fork repository: `https://github.com/YOUR_GITHUB_USER/pi-obsidian-vault` (replace placeholder before pushing/publishing)
-- Fork install command: `pi install ./pi-obsidian-vault` (or `pi install git:github.com/YOUR_GITHUB_USER/pi-obsidian-vault` after the remote exists)
+- Fork repository: `https://github.com/yeyun6k/pi-obsidian-vault`
+- Fork install command: `pi install ./pi-obsidian-vault` (or `pi install git:github.com/yeyun6k/pi-obsidian-vault` after the remote exists)
 - Upstream npm install command (not this fork): `pi install npm:pi-obsidian-vault`
 - npm publish: **do not run** under the upstream package name; rename/scope first and get maintainer approval
 - Release branch: `main`
@@ -138,5 +138,5 @@ Do not publish this fork to npm under `pi-obsidian-vault` (upstream package name
 ```bash
 pi install ./pi-obsidian-vault
 # or after the fork remote exists:
-pi install git:github.com/YOUR_GITHUB_USER/pi-obsidian-vault
+pi install git:github.com/yeyun6k/pi-obsidian-vault
 ```

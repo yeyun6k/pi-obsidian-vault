@@ -6,12 +6,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YOUR_GITHUB_USER/pi-obsidian-vault.git"
+    "url": "git+https://github.com/yeyun6k/pi-obsidian-vault.git"
   },
   "bugs": {
-    "url": "https://github.com/YOUR_GITHUB_USER/pi-obsidian-vault/issues"
+    "url": "https://github.com/yeyun6k/pi-obsidian-vault/issues"
   },
-  "homepage": "https://github.com/YOUR_GITHUB_USER/pi-obsidian-vault#readme",
+  "homepage": "https://github.com/yeyun6k/pi-obsidian-vault#readme",
   "keywords": [
     "pi-package",
     "pi-extension",

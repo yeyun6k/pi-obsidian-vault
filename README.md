@@ -7,7 +7,7 @@
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Pi package](https://img.shields.io/badge/Pi-package-purple.svg)](https://github.com/itscool2b/pi-obsidian-vault)
 
-> **Community fork.** This repository is an independent fork of [itscool2b/pi-obsidian-vault](https://github.com/itscool2b/pi-obsidian-vault), preserving the original git history, author attribution, and MIT license. Fork home: `YOUR_GITHUB_USER/pi-obsidian-vault` (placeholder until the fork remote is created). It is **not published to npm** under the upstream package name; see [Fork differences](#fork-differences).
+> **Community fork.** This repository is an independent fork of [itscool2b/pi-obsidian-vault](https://github.com/itscool2b/pi-obsidian-vault), preserving the original git history, author attribution, and MIT license. Fork home: [yeyun6k/pi-obsidian-vault](https://github.com/yeyun6k/pi-obsidian-vault). It is **not published to npm** under the upstream package name; see [Fork differences](#fork-differences).
 
 **Dead-simple, agent-safe Obsidian vault access for Pi.**
 
@@ -23,7 +23,7 @@ This fork is not published to npm. Install it from a local checkout (or a git so
 
 ```bash
 pi install ./pi-obsidian-vault
-# or: pi install git:github.com/YOUR_GITHUB_USER/pi-obsidian-vault
+# or: pi install git:github.com/yeyun6k/pi-obsidian-vault
 ```
 
 `pi-obsidian-vault` gives Pi agents safe, bounded access to one local Obsidian vault: retrieve context first, then make explicit note changes only when requested.

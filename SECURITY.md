@@ -97,7 +97,7 @@ Committed smoke tests must use temporary or disposable vaults only. Real-vault c
 
 ## Reporting security issues
 
-Please report security-sensitive issues privately if you can reach the maintainer directly. If no private channel is available, open a GitHub issue in this fork's repository (replace `YOUR_GITHUB_USER` before pushing; upstream is <https://github.com/itscool2b/pi-obsidian-vault/issues>) with a minimal description and **do not include** private vault contents, secrets, absolute local paths, or other sensitive local details.
+Please report security-sensitive issues privately if you can reach the maintainer directly. If no private channel is available, open a GitHub issue in this fork's repository (fork repository: <https://github.com/yeyun6k/pi-obsidian-vault/issues>; upstream is <https://github.com/itscool2b/pi-obsidian-vault/issues>) with a minimal description and **do not include** private vault contents, secrets, absolute local paths, or other sensitive local details.
 
 Useful reports include:
 

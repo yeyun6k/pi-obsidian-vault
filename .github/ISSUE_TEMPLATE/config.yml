@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security policy
-    url: https://github.com/YOUR_GITHUB_USER/pi-obsidian-vault/blob/main/SECURITY.md
+    url: https://github.com/yeyun6k/pi-obsidian-vault/blob/main/SECURITY.md
     about: Read the security model and reporting guidance before filing a security-sensitive report.
   - name: Upstream project
     url: https://github.com/itscool2b/pi-obsidian-vault

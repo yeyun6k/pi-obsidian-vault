@@ -14,7 +14,7 @@
 
 - 包名仍为 `pi-obsidian-vault`（上游 npm 名已占用；**本 fork 不发布 npm**，除非用户明确批准改名/scope 并再次确认发布）。
 - 版本策略：`<x.y.z>-fork.N`，当前 `0.3.0-fork.1`。不得复用/冒充上游版本号。
-- 远端：`upstream` = 上游仓库；`origin` = 待用户提供 GitHub 用户名/仓库名后添加（仓库文档目前用 `YOUR_GITHUB_USER` 占位符，推送前统一替换 `package.json` repository/homepage/bugs、README、SECURITY、RELEASE、`.github/ISSUE_TEMPLATE/config.yml` 等）。
+- 远端：`upstream` = 上游仓库；`origin` = `https://github.com/yeyun6k/pi-obsidian-vault.git`（本地已配置；推送前需先在 GitHub 创建该仓库）。
 - 保留上游 git 历史、作者署名（含 PR #1 作者 Eugen Schmalz 的 commit 作者信息）、`LICENSE`（MIT）。
 - 公共分支（`main` 等）**不 force-push**。改动走分支/PR。
 - 本地 git 身份已配置为仓库级 `Kris <kris@local>`（与用户其他仓库一致；如需改由用户决定）。
@@ -121,7 +121,7 @@ Windows 上 `npm run check` 的 6 个 symlink 测试因本机无 Developer Mode/
 
 ## 7. 当前已知问题 / 待决策（截至 2026-12-19）
 
-- 仓库 URL 仍是占位符 `YOUR_GITHUB_USER`：创建 fork 仓库后需全局替换并补 `origin` remote、跑 git 源安装验证（干净隔离 agent dir 下 `pi install git:github.com/<user>/pi-obsidian-vault`）。
+- GitHub 远端 `yeyun6k/pi-obsidian-vault` 尚不存在（2026-12-19 检查返回 404）：需用户创建仓库后推送并跑 git 源安装验证（干净隔离 agent dir 下 `pi install git:github.com/yeyun6k/pi-obsidian-vault`）。
 - 上游 PR #1 仍未合并；若上游合并，同步时避免重复。
 - 中文查询检索质量：真实 Obsidian CLI 1.15.1 搜索输出缺少结构化信号，`obsidian_retrieve` 对中文 query 可能出现 score 0 / weakOnly；属于既有排序/解析限制，若要修需单独设计测试（未在本次范围）。
 - `obsidian_aliases` / `tags` 等无 `path` 参数会走 CLI 的“活动文件/整库”默认行为，需对照 `obsidian help` 实测；本次审计确认 `file` 无 path = active file。

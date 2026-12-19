@@ -1,7 +1,7 @@
 # Upstream Sync Policy
 
 - **Upstream remote:** `upstream` -> `https://github.com/itscool2b/pi-obsidian-vault.git`
-- **Fork remote:** `origin` -> `https://github.com/YOUR_GITHUB_USER/pi-obsidian-vault.git` (add once the fork repository exists; replace placeholder)
+- **Fork remote:** `origin` -> `https://github.com/yeyun6k/pi-obsidian-vault.git` (configured locally; remote repository must exist before pushing)
 - **Baseline:** `23ddf80` (upstream 0.2.3, 2026-05-07)
 - **Policy:** conservative, manual sync. No force-push on `main` or any public branch.
 

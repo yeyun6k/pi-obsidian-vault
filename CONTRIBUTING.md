@@ -13,7 +13,7 @@ Thanks for helping maintain this fork of `pi-obsidian-vault`. This fork prioriti
 Requirements: Node.js 22/24 (CI matrix), npm, git. Obsidian Desktop + Obsidian CLI are only needed for real-vault manual checks.
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USER/pi-obsidian-vault.git
+git clone https://github.com/yeyun6k/pi-obsidian-vault.git
 cd pi-obsidian-vault
 npm ci
 npm run check
