@@ -18,6 +18,9 @@ export function normalizeVaultRelativePath(input: string, options: { allowEmpty:
   }
   const slashPath = decoded.replace(/\\+/g, "/");
   const rawSegments = slashPath.split("/").filter(Boolean);
+  if (rawSegments.some((segment) => /^[A-Za-z][A-Za-z0-9+.-]*:/.test(segment))) {
+    throw new PathSafetyError("Path must be vault-relative", "ABSOLUTE_PATH");
+  }
   if (rawSegments.some((segment) => segment === ".." || segment === ".")) {
     throw new PathSafetyError("Path traversal is not allowed", "TRAVERSAL");
   }

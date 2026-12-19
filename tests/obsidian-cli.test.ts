@@ -111,6 +111,23 @@ describe("ObsidianCliAdapter", () => {
     expect(launchCalls).toEqual([]);
   });
 
+  it("drops recents and file-list entries that look like absolute paths or file: URLs", async () => {
+    const outputs = [
+      { stdout: "Notes/Safe.md\nfile:C:/Users/me/Secret.md\nfile:///C:/Users/me/Other.md\nC:relative.md\n", stderr: "", exitCode: 0 },
+      { stdout: "Notes/Safe.md\nfile:C:/Users/me/Secret.md\n", stderr: "", exitCode: 0 },
+    ];
+    const runner: CommandRunner = async () => outputs.shift() ?? { stdout: "{}", stderr: "", exitCode: 0 };
+    const adapter = new ObsidianCliAdapter({ runner });
+
+    const recents = await adapter.recents();
+    expect(recents.recents.map((item) => item.path)).toEqual(["Notes/Safe.md"]);
+    expect(JSON.stringify(recents)).not.toContain("C:/Users/me");
+
+    const files = await adapter.files({ limit: 10 });
+    expect(files.files.map((item) => item.path)).toEqual(["Notes/Safe.md"]);
+    expect(JSON.stringify(files)).not.toContain("C:/Users/me");
+  });
+
   it("normalizes timeouts and blocks side-effect commands", async () => {
     const timeoutRunner: CommandRunner = async () => ({ stdout: "", stderr: "", exitCode: 0, timedOut: true });
     const adapter = new ObsidianCliAdapter({ runner: timeoutRunner });
